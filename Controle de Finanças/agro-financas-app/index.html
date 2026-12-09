@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123c30">
+<link rel="manifest" href="manifest.webmanifest" data-static>
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agro Finanças">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23174b3b%22/%3E%3Cpath%20d%3D%22M12%2046%20Q32%2023%2052%2046%20M12%2054%20Q32%2031%2052%2054%22%20fill%3D%22none%22%20stroke%3D%22%23a8d5a2%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M18%2034V24h7v10m7%200V17h7v17m7%200V10h7v24%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<title>Gestão financeira rural e familiar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:#20352e;font:15px system-ui,sans-serif}
+header{background:linear-gradient(115deg,#123c30,#23634b);color:#fff;padding:28px 24px}
+.brand{max-width:1100px;margin:auto;display:flex;align-items:center;gap:16px}
+.brand svg{width:60px;height:60px;flex-shrink:0}
+.brand small{color:#b9ddc6;letter-spacing:2px;font-weight:700;font-size:10px}
+.brand h1{margin:2px 0;font-size:25px}.brand p{margin:0;color:#d4e8dc}
+main{max-width:1100px;margin:auto;padding:20px}
+section{background:#fff;border:1px solid #e0e8e2;border-radius:18px;box-shadow:0 5px 22px #183d2910;padding:20px;margin-bottom:18px}
+h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:18px 0 10px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:14px}
+button,input,select{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:inherit}
+button{cursor:pointer}button:hover{filter:brightness(.96)}
+button.active,button.primary{background:#21634b;color:#fff;border-color:#21634b}
+input:focus,select:focus,button:focus-visible{outline:2px solid #6ca98a;outline-offset:2px}
+label{display:flex;flex-direction:column;gap:5px;flex:1;min-width:130px;font-size:13px;color:#53665a}
+label input,label select{font-size:15px;color:#20352e}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{padding:18px;border-radius:14px}.card strong{display:block;font-size:24px;margin-top:8px}
+.green{color:#166534;background:#dcfce7}.red{color:#b91c1c;background:#fee2e2}.blue{color:#1d4ed8;background:#dbeafe}.gray{color:#374151;background:#eef2f0}
+.neg{color:#b91c1c}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sectionhead small{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#397459}
+.sectionhead h2{margin:5px 0}.sectionhead p{margin:0;color:#64756b;font-size:13px}
+.count{background:#edf4ef;color:#38634d;border-radius:20px;padding:8px 12px;font-size:12px;font-weight:600}
+.scroll{overflow:auto;border:1px solid #e0e8e2;border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #e2e8f0}
+th{font-size:12px;text-transform:uppercase;background:#edf3ef;color:#53665a}
+tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f7faf8}
+td.num,th.num{text-align:right;white-space:nowrap}
+.income{color:#166534;font-weight:650}.expense{color:#b91c1c;font-weight:650}
+td button{font-size:12px;padding:7px 11px;border-radius:7px}
+.edit{background:#edf4ff;color:#2459a1;border-color:#d9e6fa}.delete{background:#fff1f0;color:#b42318;border-color:#f9d8d5}
+.empty{text-align:center;color:#687c70;padding:40px 16px}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:170px 1fr 150px;gap:10px;align-items:center;font-size:13px}
+.track{background:#edf3ef;border-radius:20px;height:10px;overflow:hidden}.fill{background:#d9534f;height:100%;border-radius:20px}
+.savebar{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.savebar p{margin:0;color:#64756b}.tools{display:flex;gap:8px;flex-wrap:wrap}
+#savefeedback{color:#21634b;font-weight:600;margin-top:6px}
+#warn{background:#fff1f0;color:#b42318;border:1px solid #f9d8d5;border-radius:12px;padding:12px 16px;margin-bottom:18px}
+footer{background:#173f33;color:#c8ded2;border-radius:16px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:24px 0 10px}
+.footnote{font-size:12px;line-height:1.7}#status{color:#b7e8bd}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+header{padding-top:max(28px,env(safe-area-inset-top));padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+main{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+#install p{margin:6px 0;color:#53665a}#install b{color:#20352e}
+@media(max-width:700px){
+main{padding:10px}section{padding:14px;border-radius:14px}.brand h1{font-size:21px}.brand svg{width:48px;height:48px}
+header{padding-left:16px;padding-right:16px}
+input,select,button{font-size:16px;min-height:46px}
+label input,label select{font-size:16px}
+.months{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.months button{flex:0 0 auto;scroll-snap-align:start}
+.cards{grid-template-columns:1fr 1fr}.card{padding:14px}.card strong{font-size:19px}
+.bar{grid-template-columns:1fr;gap:4px}
+.row>label{min-width:100%}
+.row button{flex:1}
+.tools{width:100%}.tools button{flex:1 1 100%}
+#tbl{min-width:0}#tbl thead{display:none}
+#tbl,#tbl tbody,#tbl tr,#tbl td{display:block;width:100%}
+#tbl tr{padding:12px 14px;border-bottom:1px solid #e2e8f0}
+#tbl td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
+#tbl td[data-l]::before{content:attr(data-l);color:#64756b;font-size:12px;text-transform:uppercase;text-align:left;flex-shrink:0}
+#tbl td.empty{display:block;text-align:center}
+#tbl td.act{justify-content:flex-end;gap:8px;padding-top:10px}
+#tbl td.act button{flex:1;min-height:44px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#174b3b"/><path d="M12 46 Q32 23 52 46 M12 54 Q32 31 52 54" fill="none" stroke="#a8d5a2" stroke-width="3"/><path d="M18 34V24h7v10m7 0V17h7v17m7 0V10h7v24" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/></svg>
+<div><small>AGRO • FINANÇAS</small><h1>Gestão financeira</h1><p>Controle rural e familiar</p></div>
+</div></header>
+<main>
+<div id="warn" hidden></div>
+
+<section>
+<div class="row"><h2 style="margin:0 0 8px">Período</h2><label style="flex:0;min-width:110px">Ano<input id="year" type="number" min="1900" max="2200"></label></div>
+<div class="months" id="months"></div>
+</section>
+
+<section>
+<h2 id="period"></h2>
+<div class="cards">
+<div class="card green">Receitas<strong id="income"></strong></div>
+<div class="card red">Gastos<strong id="expense"></strong></div>
+<div class="card blue">Saldo do período<strong id="balance"></strong></div>
+<div class="card gray"><span id="acclabel">Saldo acumulado</span><strong id="acc"></strong></div>
+</div>
+<div id="breakdown"></div>
+</section>
+
+<section id="entry">
+<h2 id="formtitle">Novo lançamento</h2>
+<form id="form" autocomplete="off">
+<div class="row">
+<label>Data<input type="date" id="date" required></label>
+<label>Tipo<select id="type"><option>Gasto</option><option>Receita</option></select></label>
+<label>Categoria<select id="category"></select></label>
+</div>
+<div class="row" style="margin-top:12px">
+<label>Descrição<input id="desc" maxlength="120" placeholder="Ex.: Compra de ração"></label>
+<label>Valor (R$)<input id="amount" inputmode="decimal" placeholder="0,00" required></label>
+</div>
+<div class="row" style="margin-top:14px">
+<button class="primary" type="submit" id="save">Adicionar lançamento</button>
+<button type="button" id="cancel" hidden>Cancelar edição</button>
+</div>
+</form>
+</section>
+
+<section>
+<div class="sectionhead">
+<div><small>HISTÓRICO FINANCEIRO</small><h2 id="listtitle">Movimentações financeiras</h2><p>Receitas e despesas do período selecionado.</p></div>
+<span id="count" class="count"></span>
+</div>
+<div class="row" style="margin-bottom:14px">
+<label>Buscar<input id="q" placeholder="Descrição ou categoria"></label>
+<label style="max-width:180px">Mostrar<select id="ft"><option value="">Tudo</option><option>Receita</option><option>Gasto</option></select></label>
+</div>
+<div class="scroll"><table id="tbl">
+<thead><tr><th>Data</th><th>Categoria</th><th>Descrição</th><th>Tipo</th><th class="num">Valor</th><th>Ações</th></tr></thead>
+<tbody id="records"></tbody>
+</table></div>
+</section>
+
+<section class="savebar">
+<div>
+<h2 style="margin-bottom:6px">Salvamento e backup</h2>
+<p>Tudo é salvo automaticamente a cada alteração, inclusive o que você está digitando. Faça backup de vez em quando.</p>
+<p id="savefeedback" role="status"></p>
+</div>
+<div class="tools">
+<button class="primary" id="savenow" type="button">✓ Salvar agora</button>
+<button id="expjson" type="button">Baixar backup</button>
+<button id="impjson" type="button">Restaurar backup</button>
+<button id="expcsv" type="button">Exportar planilha (CSV)</button>
+<input id="file" type="file" accept="application/json,.json" hidden>
+</div>
+</section>
+
+<section id="install" hidden>
+<h2>Usar no celular (Android e iPhone)</h2>
+<p><b>Android (Chrome):</b> toque em ⋮ e em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).</p>
+<p><b>iPhone/iPad (Safari):</b> toque em <b>Compartilhar</b> (□↑) e em <b>Adicionar à Tela de Início</b>.</p>
+<p>Instalado, o site abre como um aplicativo, em tela cheia. No iPhone, o Safari pode apagar dados de sites sem uso por muitos dias; por isso use o app instalado e baixe um backup de vez em quando.</p>
+<div class="row" style="margin-top:12px"><button class="primary" id="installbtn" type="button" hidden>Instalar aplicativo</button></div>
+</section>
+
+<footer>
+<div><b style="color:#fff">Agro Finanças</b><div>Organização para o campo e para a família.</div></div>
+<div class="footnote">◉ Armazenamento local<br>Dados neste navegador, sem sincronização.<br><span id="status"></span></div>
+</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const months=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const cats=['Renda mensal','Venda de produção','Venda de gado','Máquinas','Gado','Alimentação do gado','Alimentação da casa','Educação dos filhos','Notas fiscais','Transporte','Saúde','Moradia','Outros'];
+const KEY='gestao-rural-v1',UI='gestao-rural-ui',DRAFT='gestao-rural-draft';
+let data=[],month=new Date().getMonth(),editing=null,storageOk=true;
+
+const store={
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+const idb={
+  open(){return new Promise((res,rej)=>{try{const r=indexedDB.open('gestao-rural',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})},
+  async get(k){const db=await this.open();return new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})},
+  async set(k,v){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>rej(t.error)})}
+};
+let envWarning='';
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2));
+const money=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const year=()=>{const y=parseInt($('year').value,10);return y>=1900&&y<=2200?y:new Date().getFullYear()};
+const prefix=()=>year()+'-'+String(month+1).padStart(2,'0');
+const now=()=>new Date().toLocaleTimeString('pt-BR');
+
+function sanitize(a){
+  if(!Array.isArray(a))return[];
+  return a.map(d=>{
+    if(!d||typeof d!=='object')return null;
+    const cents=Number.isSafeInteger(d.cents)?d.cents:Math.round(Number(d.amount||0)*100);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date||'')||!(cents>0))return null;
+    return{id:String(d.id||uid()),date:d.date,type:d.type==='Receita'?'Receita':'Gasto',category:String(d.category||'Outros'),desc:String(d.desc||''),cents};
+  }).filter(Boolean);
+}
+function parseMoney(raw){
+  let s=raw.replace(/R\$|\s/g,'');
+  if(!s)return NaN;
+  if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  if(!/^\d+(\.\d{1,2})?$/.test(s))return NaN;
+  const c=Math.round(Number(s)*100);
+  return Number.isSafeInteger(c)&&c<1e13?c:NaN;
+}
+function warn(msg){$('warn').hidden=!msg;$('warn').textContent=msg||''}
+
+function saveOk(){$('status').textContent='Salvo automaticamente às '+now();$('savefeedback').textContent='';warn(envWarning)}
+function saveFail(){$('status').textContent='Falha ao salvar';warn('Este navegador não está guardando os dados. Instale o app (veja "Usar no celular") ou baixe um backup e não feche esta página.')}
+function persist(){
+  const json=JSON.stringify(data),ts=Date.now();
+  const ls=store.set(KEY,json)&&store.get(KEY)===json;
+  if(ls)store.set(KEY+'-ts',String(ts));
+  storageOk=ls;
+  const hasIdb=!!window.indexedDB;
+  if(hasIdb)idb.set('data',{ts,json}).then(()=>{if(!ls){storageOk=true;saveOk()}}).catch(()=>{if(!ls)saveFail()});
+  if(ls)saveOk();else if(!hasIdb)saveFail();
+  return ls||hasIdb;
+}
+function saveUI(){store.set(UI,JSON.stringify({year:year(),month}))}
+
+/* ---------- rascunho do formulário ---------- */
+function saveDraft(){
+  if(editing!==null)return;
+  if($('amount').value.trim()||$('desc').value.trim())
+    store.set(DRAFT,JSON.stringify({date:$('date').value,type:$('type').value,category:$('category').value,desc:$('desc').value,amount:$('amount').value}));
+  else store.del(DRAFT);
+}
+function restoreDraft(){
+  try{
+    const d=JSON.parse(store.get(DRAFT)||'null');
+    if(!d)return;
+    if(d.date)$('date').value=d.date;
+    if(['Gasto','Receita'].includes(d.type))$('type').value=d.type;
+    if(cats.includes(d.category))$('category').value=d.category;
+    $('desc').value=d.desc||'';$('amount').value=d.amount||'';
+  }catch(e){}
+}
+
+function reset(){
+  editing=null;$('form').reset();
+  $('category').value='Máquinas';
+  $('date').value=prefix()+'-01';
+  $('formtitle').textContent='Novo lançamento';
+  $('save').textContent='Adicionar lançamento';
+  $('cancel').hidden=true;
+  store.del(DRAFT);
+}
+
+/* ---------- renderização ---------- */
+function render(){
+  const y=year(),annual=month===12;
+  $('months').replaceChildren();
+  [...months,'Resumo anual'].forEach((m,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.textContent=m;b.className=i===month?'active':'';
+    b.onclick=()=>{
+      month=i;saveUI();
+      if(editing!==null)reset();
+      else if(!$('amount').value.trim()&&!$('desc').value.trim())$('date').value=(i<12?prefix():y+'-01')+(i<12?'-01':'');
+      render();
+    };
+    $('months').append(b);
+  });
+  $('period').textContent=(annual?'Resumo anual':months[month])+' — '+y;
+  $('entry').hidden=annual;
+
+  const p=annual?y+'-':prefix();
+  const rows=data.filter(d=>d.date.startsWith(p)).sort((a,b)=>a.date.localeCompare(b.date));
+  const sum=(arr,t)=>arr.filter(d=>d.type===t).reduce((s,d)=>s+d.cents,0);
+  const inc=sum(rows,'Receita'),out=sum(rows,'Gasto'),bal=inc-out;
+  $('income').textContent=money(inc);$('expense').textContent=money(out);
+  $('balance').textContent=money(bal);$('balance').classList.toggle('neg',bal<0);
+
+  const limit=annual?y+'-12-31':prefix()+'-31';
+  const upto=data.filter(d=>d.date<=limit);
+  const acc=sum(upto,'Receita')-sum(upto,'Gasto');
+  $('acclabel').textContent=annual?'Saldo acumulado até dez/'+y:'Saldo acumulado até '+months[month].slice(0,3).toLowerCase()+'/'+y;
+  $('acc').textContent=money(acc);$('acc').classList.toggle('neg',acc<0);
+
+  renderBreakdown(rows,out,annual);
+
+  const q=$('q').value.trim().toLowerCase(),ft=$('ft').value;
+  const shown=rows.filter(d=>(!ft||d.type===ft)&&(!q||(d.desc+' '+d.category).toLowerCase().includes(q)));
+  $('count').textContent=shown.length===rows.length?rows.length+' lançamento(s)':shown.length+' de '+rows.length+' lançamento(s)';
+  $('records').replaceChildren();
+  if(!shown.length){
+    const c=$('records').insertRow().insertCell();c.colSpan=6;c.className='empty';
+    c.textContent=rows.length?'Nenhum lançamento encontrado com esse filtro.':'Nenhum lançamento neste período. Adicione uma movimentação para começar.';
+  }
+  shown.forEach(d=>{
+    const r=$('records').insertRow();
+    [d.date.split('-').reverse().join('/'),d.category,d.desc,d.type,(d.type==='Gasto'?'− ':'+ ')+money(d.cents)].forEach((v,i)=>{
+      const c=r.insertCell();c.textContent=v;c.dataset.l=['Data','Categoria','Descrição','Tipo','Valor'][i];
+      if(i>=3)c.className=d.type==='Receita'?'income':'expense';
+      if(i===4)c.classList.add('num');
+    });
+    const c=r.insertCell();c.className='act';
+    const e=document.createElement('button');e.type='button';e.textContent='Editar';e.className='edit';
+    e.onclick=()=>startEdit(d);
+    const x=document.createElement('button');x.type='button';x.textContent='Excluir';x.className='delete';
+    x.onclick=()=>{if(confirm('Excluir este lançamento?\n'+d.date.split('-').reverse().join('/')+' — '+d.category+' — '+money(d.cents))){
+      data=data.filter(a=>a.id!==d.id);if(editing===d.id)reset();persist();render()}};
+    c.append(e,' ',x);
+  });
+}
+function renderBreakdown(rows,out,annual){
+  const box=$('breakdown');box.replaceChildren();
+  if(!rows.length)return;
+  const h=document.createElement('h3');h.textContent='Gastos por categoria';box.append(h);
+  const by={};rows.filter(d=>d.type==='Gasto').forEach(d=>by[d.category]=(by[d.category]||0)+d.cents);
+  const list=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+  const bars=document.createElement('div');bars.className='bars';
+  if(!list.length){bars.textContent='Nenhum gasto neste período.'}
+  list.forEach(([k,v])=>{
+    const pct=out?v/out*100:0;
+    const r=document.createElement('div');r.className='bar';
+    const a=document.createElement('span');a.textContent=k;
+    const t=document.createElement('div');t.className='track';
+    const f=document.createElement('div');f.className='fill';f.style.width=pct.toFixed(1)+'%';t.append(f);
+    const m=document.createElement('span');m.textContent=money(v)+' ('+pct.toFixed(1).replace('.',',')+'%)';
+    r.append(a,t,m);bars.append(r);
+  });
+  box.append(bars);
+  if(annual){
+    const h2=document.createElement('h3');h2.textContent='Mês a mês';box.append(h2);
+    const w=document.createElement('div');w.className='scroll';
+    const tb=document.createElement('table');tb.style.minWidth='480px';
+    tb.innerHTML='<thead><tr><th>Mês</th><th class="num">Receitas</th><th class="num">Gastos</th><th class="num">Saldo</th></tr></thead>';
+    const body=tb.createTBody();
+    months.forEach((m,i)=>{
+      const pre=year()+'-'+String(i+1).padStart(2,'0');
+      const mr=rows.filter(d=>d.date.startsWith(pre));
+      const ri=mr.filter(d=>d.type==='Receita').reduce((s,d)=>s+d.cents,0),ro=mr.filter(d=>d.type==='Gasto').reduce((s,d)=>s+d.cents,0);
+      const tr=body.insertRow();
+      [m,money(ri),money(ro),money(ri-ro)].forEach((v,j)=>{
+        const c=tr.insertCell();c.textContent=v;
+        if(j)c.classList.add('num');
+        if(j===1)c.classList.add('income');if(j===2)c.classList.add('expense');
+        if(j===3&&ri-ro<0)c.classList.add('neg');
+      });
+    });
+    w.append(tb);box.append(w);
+  }
+}
+function startEdit(d){
+  month=Number(d.date.slice(5,7))-1;$('year').value=d.date.slice(0,4);saveUI();render();
+  editing=d.id;
+  $('date').value=d.date;$('type').value=d.type;$('category').value=cats.includes(d.category)?d.category:'Outros';
+  $('desc').value=d.desc;$('amount').value=(d.cents/100).toFixed(2).replace('.',',');
+  $('formtitle').textContent='Editar lançamento';$('save').textContent='Salvar alteração';$('cancel').hidden=false;
+  $('entry').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------- eventos ---------- */
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const cents=parseMoney($('amount').value.trim());
+  if(!(cents>0)){alert('Informe um valor válido maior que zero, com no máximo 2 casas decimais.\nEx.: 1.250,50');return}
+  const date=$('date').value;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){alert('Informe uma data válida.');return}
+  const d={id:editing||uid(),date,type:$('type').value,category:$('category').value,desc:$('desc').value.trim(),cents};
+  if(editing)data=data.map(a=>a.id===editing?d:a);else data.push(d);
+  $('year').value=date.slice(0,4);month=Number(date.slice(5,7))-1;saveUI();
+  persist();reset();render();
+};
+$('cancel').onclick=()=>{reset();render()};
+$('year').onchange=()=>{$('year').value=year();saveUI();if(editing!==null)reset();render()};
+$('category').addEventListener('change',()=>{if($('category').value==='Renda mensal'||$('category').value.startsWith('Venda'))$('type').value='Receita'});
+['date','type','category','desc','amount'].forEach(id=>{$(id).addEventListener('input',saveDraft);$(id).addEventListener('change',saveDraft)});
+$('q').oninput=render;$('ft').onchange=render;
+
+$('savenow').onclick=()=>{if(persist())$('savefeedback').textContent='Dados salvos às '+now()+'.'};
+
+const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function download(name,text,type){
+  if(isMobile&&navigator.canShare&&window.File){
+    try{
+      const f=new File([text],name,{type});
+      if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}
+    }catch(e){if(e&&e.name==='AbortError')return}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+const stamp=()=>new Date().toISOString().slice(0,10);
+$('expjson').onclick=()=>{download('backup-gestao-rural-'+stamp()+'.json',JSON.stringify(data,null,1),'application/json');$('savefeedback').textContent='Backup baixado.'};
+$('expcsv').onclick=()=>{
+  const esc=s=>{s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const lines=['Data;Tipo;Categoria;Descrição;Valor'];
+  [...data].sort((a,b)=>a.date.localeCompare(b.date)).forEach(d=>
+    lines.push([d.date.split('-').reverse().join('/'),d.type,esc(d.category),esc(d.desc),((d.type==='Gasto'?-1:1)*d.cents/100).toFixed(2).replace('.',',')].join(';')));
+  download('lancamentos-'+stamp()+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');
+};
+$('impjson').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const f=$('file').files[0];$('file').value='';if(!f)return;
+  try{
+    const incoming=sanitize(JSON.parse(await f.text()));
+    if(!incoming.length){alert('Nenhum lançamento válido encontrado neste arquivo.');return}
+    const ids=new Set(data.map(d=>d.id)),add=incoming.filter(d=>!ids.has(d.id));
+    if(!add.length){alert('Todos os lançamentos deste backup já existem aqui.');return}
+    if(!confirm('Adicionar '+add.length+' lançamento(s) do backup aos seus dados atuais?'))return;
+    data=data.concat(add);persist();render();
+  }catch(e){alert('Arquivo inválido. Use um backup baixado por este site.')}
+};
+
+/* sincroniza se o site estiver aberto em outra aba */
+window.addEventListener('storage',e=>{
+  if(e.key!==KEY)return;
+  try{data=sanitize(JSON.parse(e.newValue||'[]'));render()}catch(err){}
+});
+/* garantia extra ao fechar ou trocar de aba */
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&storageOk)persist()});
+window.addEventListener('pagehide',()=>{if(storageOk)persist()});
+
+/* ---------- celular: instalação como aplicativo (Android e iOS) ---------- */
+const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let installEvt=null;
+(function pwa(){
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#174b3b"/><path d="M12 46 Q32 23 52 46 M12 54 Q32 31 52 54" fill="none" stroke="#a8d5a2" stroke-width="3"/><path d="M18 34V24h7v10m7 0V17h7v17m7 0V10h7v24" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/></svg>';
+  const svgUrl='data:image/svg+xml,'+encodeURIComponent(svg);
+  const img=new Image();
+  img.onload=()=>{
+    if(document.querySelector('link[rel="apple-touch-icon"]'))return;
+    try{
+      const cv=document.createElement('canvas');cv.width=cv.height=180;
+      cv.getContext('2d').drawImage(img,0,0,180,180);
+      const l=document.createElement('link');l.rel='apple-touch-icon';l.href=cv.toDataURL('image/png');document.head.append(l);
+    }catch(e){}
+  };
+  img.src=svgUrl;
+  if(/^https?:$/.test(location.protocol)&&!document.querySelector('link[rel="manifest"]')){
+    try{
+      const m={name:'Gestão financeira rural e familiar',short_name:'Agro Finanças',start_url:location.href.split('#')[0],scope:location.href.split('#')[0].replace(/[^/]*$/,''),display:'standalone',orientation:'portrait',background_color:'#f3f6f4',theme_color:'#123c30',lang:'pt-BR',icons:[{src:svgUrl,sizes:'any',type:'image/svg+xml',purpose:'any'}]};
+      const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.append(l);
+    }catch(e){}
+  }
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&document.querySelector('link[rel="manifest"][data-static]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(!standalone())$('install').hidden=false;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('installbtn').hidden=false});
+  $('installbtn').onclick=async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;$('installbtn').hidden=true};
+  window.addEventListener('appinstalled',()=>{$('install').hidden=true});
+})();
+
+/* ---------- início ---------- */
+(async function init(){
+  cats.forEach(c=>$('category').add(new Option(c,c)));
+  const ua=navigator.userAgent;
+  if(/^(file|content):$/.test(location.protocol))envWarning='Você abriu o arquivo direto do celular. Nesse modo o navegador NÃO guarda os dados. Hospede o site (veja o arquivo LEIAME) e abra pelo endereço https://.';
+  else if(/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)|GSA\/|Telegram/i.test(ua))envWarning='Você está num navegador interno de outro aplicativo (WhatsApp, Instagram, etc.), que pode apagar os dados. Abra o endereço no Chrome ou Safari.';
+  warn(envWarning);
+  let raw=store.get(KEY),recovered=false;
+  try{
+    const rec=window.indexedDB?await idb.get('data'):null;
+    const lsTs=Number(store.get(KEY+'-ts')||0);
+    if(rec&&rec.json&&(raw===null||(rec.ts>lsTs&&rec.json!==raw))){raw=rec.json;recovered=true}
+  }catch(e){}
+  if(raw!==null){
+    try{const parsed=JSON.parse(raw);data=sanitize(parsed);
+      if(Array.isArray(parsed)&&parsed.length!==data.length)warn('Alguns registros antigos estavam incompletos e foram ignorados ('+(parsed.length-data.length)+').')}
+    catch(e){warn('Os dados salvos estão ilegíveis. Não adicione nada antes de restaurar um backup, pois um novo salvamento substituiria os dados antigos.');storageOk=false}
+  }
+  $('year').value=new Date().getFullYear();
+  try{const u=JSON.parse(store.get(UI)||'null');if(u&&u.year>=1900&&u.year<=2200){$('year').value=u.year;if(u.month>=0&&u.month<=12)month=u.month}}catch(e){}
+  if(month===12)month=new Date().getMonth();
+  if(recovered)persist();
+  reset();restoreDraft();render();
+  if(!store.set('gestao-rural-teste','1')&&!window.indexedDB){warn('Este navegador não permite salvar dados neste site (modo privado ou armazenamento bloqueado). Os lançamentos serão perdidos ao fechar.');storageOk=false}
+  else store.del('gestao-rural-teste');
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  if(raw!==null)$('status').textContent='Dados carregados.';
+})();
+</script>
+</body>
+</html>

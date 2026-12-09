@@ -1,0 +1,25 @@
+AGRO FINANÇAS - COMO COLOCAR NO CELULAR
+
+POR QUE NÃO ESTAVA SALVANDO
+Ao abrir o arquivo .html direto do celular (pelo gerenciador de arquivos, WhatsApp ou download), o navegador não guarda dados.
+O site precisa ser aberto por um endereço https://.
+
+PASSO A PASSO (grátis, uns 3 minutos)
+1. No computador, abra https://app.netlify.com/drop (crie uma conta grátis).
+2. Arraste esta pasta (agro-financas-app, já descompactada) para a página.
+3. A Netlify mostra um endereço, por exemplo https://nome-sorteado.netlify.app . Guarde esse endereço.
+   (GitHub Pages ou Cloudflare Pages também servem.)
+
+INSTALAR NO ANDROID
+Abra o endereço no Chrome > menu ⋮ > "Instalar app" (ou "Adicionar à tela inicial").
+
+INSTALAR NO IPHONE / IPAD
+Abra o endereço no Safari > Compartilhar > "Adicionar à Tela de Início".
+
+DEPOIS DE INSTALADO
+- Abre em tela cheia, como aplicativo, e funciona sem internet.
+- Os dados ficam guardados no próprio aparelho. Use "Baixar backup" de vez em quando.
+- Use sempre o mesmo endereço e o ícone instalado: outro endereço = dados separados.
+
+APK PARA ANDROID (opcional)
+Com o site no ar, use https://www.pwabuilder.com : informe o endereço e baixe o pacote Android.
